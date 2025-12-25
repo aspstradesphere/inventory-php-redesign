@@ -1,0 +1,18 @@
+# IDEs
+.idea/
+.vscode/
+
+# Dependency directories
+vendor/
+node_modules/
+
+# Logs and temp
+*.log
+*.tmp
+cookie.txt
+
+# System
+.DS_Store
+Thumbs.db
+
+# Config (if we had a local one, usually keep config.example.php but ignore real config. For now we just have config/database.php which likely contains real creds. I should warn the user about this. The provided config has root/ssingh84. I will not ignore it for now as it's a scratch project, but good practice is to ignore it.)

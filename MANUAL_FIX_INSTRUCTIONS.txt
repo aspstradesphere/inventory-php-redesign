@@ -1,0 +1,62 @@
+REPLACE THIS CODE IN src/QuotationModel.php (lines 24-35):
+
+OLD CODE (REMOVE THIS):
+```php
+    public function getNextQuoteNo()
+    {
+        $stmt = $this->db->query("SELECT quote_no FROM quotations ORDER BY id DESC LIMIT 1");
+        $last = $stmt->fetch();
+
+        if ($last && preg_match('/APSS-QUO-(\d+)/', $last['quote_no'], $matches)) {
+            $nextNum = intval($matches[1]) + 1;
+            return 'APSS-QUO-' . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
+        }
+
+        return 'APSS-QUO-0001';
+    }
+```
+
+NEW CODE (REPLACE WITH THIS):
+```php
+    public function getNextQuoteNo()
+    {
+        // Get the highest quote number
+        $stmt = $this->db->query("SELECT quote_no FROM quotations ORDER BY id DESC LIMIT 1");
+        $last = $stmt->fetch();
+
+        if ($last && preg_match('/APSS-QUO-(\d+)/', $last['quote_no'], $matches)) {
+            $nextNum = intval($matches[1]) + 1;
+        } else {
+            // If no quotations exist, start from 1
+            $nextNum = 1;
+        }
+        
+        // Keep incrementing until we find a unique number
+        $maxAttempts = 1000;
+        for ($i = 0; $i < $maxAttempts; $i++) {
+            $candidateNo = 'APSS-QUO-' . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
+            
+            // Check if this number already exists
+            $checkStmt = $this->db->prepare("SELECT COUNT(*) FROM quotations WHERE quote_no = ?");
+            $checkStmt->execute([$candidateNo]);
+            $exists = $checkStmt->fetchColumn();
+            
+            if (!$exists) {
+                return $candidateNo;
+            }
+            
+            $nextNum++;
+        }
+        
+        // Fallback: use timestamp-based unique number
+        return 'APSS-QUO-' . date('YmdHis');
+    }
+```
+
+INSTRUCTIONS:
+1. Open src/QuotationModel.php
+2. Find lines 24-35 (the getNextQuoteNo function)
+3. Delete those lines
+4. Paste the NEW CODE above
+5. Save the file
+6. The error will be fixed
