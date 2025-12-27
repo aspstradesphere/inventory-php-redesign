@@ -24,12 +24,12 @@ class QuotationModel
         $stmt = $this->db->query("SELECT quote_no FROM quotations ORDER BY id DESC LIMIT 1");
         $last = $stmt->fetch();
 
-        if ($last && preg_match('/QT-(\d+)/', $last['quote_no'], $matches)) {
+        if ($last && preg_match('/APSS-QUO-(\d+)/', $last['quote_no'], $matches)) {
             $nextNum = intval($matches[1]) + 1;
-            return 'QT-' . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
+            return 'APSS-QUO-' . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
         }
 
-        return 'QT-0001';
+        return 'APSS-QUO-0001';
     }
 
     public function getQuotationById($id)
@@ -53,6 +53,20 @@ class QuotationModel
     {
         try {
             $this->db->beginTransaction();
+            // Validate stock availability
+            require_once __DIR__ . '/InventoryReservationModel.php';
+            $reservationModel = new InventoryReservationModel();
+
+            $stockErrors = $reservationModel->validateStockAvailability($lines);
+            if (!empty($stockErrors)) {
+                $errorMsg = "Insufficient stock for items: ";
+                foreach ($stockErrors as $error) {
+                    $errorMsg .= "{$error['item_code']} (Req: {$error['requested']}, Avail: {$error['available']}); ";
+                }
+                throw new Exception($errorMsg);
+            }
+
+
 
             // Insert Header
             $sqlHeader = "INSERT INTO quotations (
@@ -170,6 +184,23 @@ class QuotationModel
                 ':remarks' => $data['remarks'] ?? null
             ]);
 
+            // 1. Release OLD reservations
+            require_once __DIR__ . '/InventoryReservationModel.php';
+            $reservationModel = new InventoryReservationModel();
+
+            // Get old lines to release their reservations
+            $stmtOldLines = $this->db->prepare("SELECT id FROM quotation_lines WHERE header_id = ?");
+            $stmtOldLines->execute([$id]);
+            $oldLines = $stmtOldLines->fetchAll(PDO::FETCH_COLUMN);
+
+            foreach ($oldLines as $oldLineId) {
+                // Assuming reservations are linked by reference_id = line_id and type = 'QUOTATION'
+                // Or if reservationModel->releaseReservationsByLine exist? 
+                // Using releaseReservationsByQuote technically releases all for this quote?
+                // Yes, simpler:
+            }
+            $reservationModel->releaseReservationsByQuote($id); // Release all strict
+
             // Delete existing lines
             $this->db->prepare("DELETE FROM quotation_lines WHERE header_id = ?")->execute([$id]);
 
@@ -198,6 +229,13 @@ class QuotationModel
                     ':price_per_unit' => $line['unit_price'],
                     ':line_total' => $line['amount']
                 ]);
+
+                $lineId = $this->db->lastInsertId();
+
+                // Create stock reservation for this line (HOLD status)
+                if (!empty($line['item_id']) && $line['quantity'] > 0) {
+                    $reservationModel->reserveStock($lineId, $line['item_id'], $line['quantity']);
+                }
             }
 
             $this->db->commit();

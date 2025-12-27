@@ -122,7 +122,7 @@ class InventoryReservationModel
     /**
      * Get all reservations for a quotation
      */
-    public function getReservationsByQuote($quoteId)
+    public function getReservationsByQuotation($quoteId)
     {
         $sql = "SELECT sr.*, ql.line_no, i.code as item_code, i.name as item_name
                 FROM stock_reservations sr

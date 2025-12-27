@@ -24,19 +24,24 @@ class ItemModel
 
     public function createItem($data)
     {
-        $sql = "INSERT INTO items (code, name, description, unit, hs_code, default_purchase_price, default_sale_price, gst_rate) 
+        try {
+            $sql = "INSERT INTO items (code, name, description, unit, hs_code, default_purchase_price, default_sale_price, gst_rate) 
                 VALUES (:code, :name, :description, :unit, :hs_code, :default_purchase_price, :default_sale_price, :gst_rate)";
-        $stmt = $this->db->prepare($sql);
-        return $stmt->execute([
-            ':code' => $data['code'],
-            ':name' => $data['name'],
-            ':description' => $data['description'],
-            ':unit' => $data['unit'],
-            ':hs_code' => $data['hs_code'] ?? null,
-            ':default_purchase_price' => $data['default_purchase_price'] ?? 0,
-            ':default_sale_price' => $data['default_sale_price'] ?? 0,
-            ':gst_rate' => $data['gst_rate'] ?? 0
-        ]);
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute([
+                ':code' => $data['code'],
+                ':name' => $data['name'],
+                ':description' => $data['description'] ?? null,
+                ':unit' => $data['unit'],
+                ':hs_code' => $data['hs_code'] ?? null,
+                ':default_purchase_price' => $data['default_purchase_price'] ?? 0,
+                ':default_sale_price' => $data['default_sale_price'] ?? 0,
+                ':gst_rate' => $data['gst_rate'] ?? 0
+            ]);
+            return $this->db->lastInsertId();
+        } catch (PDOException $e) {
+            return false;
+        }
     }
 
     public function getNextCode()

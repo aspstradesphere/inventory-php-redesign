@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Report - Inventory Application</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 10px; }
+        .meta { color: #666; font-size: 14px; margin-bottom: 30px; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .summary-card { padding: 20px; border-radius: 6px; text-align: center; }
+        .summary-card h3 { font-size: 14px; color: #666; margin-bottom: 10px; text-transform: uppercase; }
+        .summary-card .value { font-size: 36px; font-weight: bold; }
+        .card-total { background: #e3f2fd; color: #1976d2; }
+        .card-passed { background: #e8f5e9; color: #388e3c; }
+        .card-failed { background: #ffebee; color: #d32f2f; }
+        .card-skipped { background: #fff3e0; color: #f57c00; }
+        .card-time { background: #f3e5f5; color: #7b1fa2; }
+        .test-suite { margin-bottom: 30px; }
+        .test-suite h2 { color: #333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; }
+        .test-file { margin-bottom: 20px; padding: 15px; background: #fafafa; border-radius: 4px; }
+        .test-file h3 { color: #555; margin-bottom: 10px; font-size: 16px; }
+        .test-stats { display: flex; gap: 15px; margin-bottom: 10px; font-size: 14px; }
+        .stat { padding: 5px 10px; border-radius: 3px; }
+        .stat-passed { background: #c8e6c9; color: #2e7d32; }
+        .stat-failed { background: #ffcdd2; color: #c62828; }
+        .stat-skipped { background: #ffe0b2; color: #e65100; }
+        .test-results { margin-top: 10px; }
+        .test-result { padding: 8px 12px; margin: 5px 0; border-radius: 3px; font-size: 13px; font-family: monospace; }
+        .result-pass { background: #e8f5e9; border-left: 4px solid #4caf50; }
+        .result-fail { background: #ffebee; border-left: 4px solid #f44336; }
+        .result-skip { background: #fff3e0; border-left: 4px solid #ff9800; }
+        .status-badge { display: inline-block; padding: 10px 20px; border-radius: 4px; font-weight: bold; margin-top: 20px; }
+        .status-success { background: #4caf50; color: white; }
+        .status-failure { background: #f44336; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Test Report - Inventory Application</h1>
+        <div class="meta">Generated on 2025-12-27 14:02:00 | PHP 8.5.0</div>
+        
+        <div class="summary">
+            <div class="summary-card card-total">
+                <h3>Total Tests</h3>
+                <div class="value">146</div>
+            </div>
+            <div class="summary-card card-passed">
+                <h3>Passed</h3>
+                <div class="value">144</div>
+            </div>
+            <div class="summary-card card-failed">
+                <h3>Failed</h3>
+                <div class="value">1</div>
+            </div>
+            <div class="summary-card card-skipped">
+                <h3>Skipped</h3>
+                <div class="value">1</div>
+            </div>
+            <div class="summary-card card-time">
+                <h3>Time</h3>
+                <div class="value">0.81s</div>
+            </div>
+        </div>
+        
+        <div class="test-suite">
+            <h2>Test Results by Suite</h2><div class="test-file">
+                <h3>test_customer_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 6 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Customer created successfully</div><div class="test-result result-pass">✓ Customer ID: 70 (Expected &gt; 0, Got: 70)</div><div class="test-result result-pass">✓ Customer retrieved by ID</div><div class="test-result result-pass">✓ Customer name matches</div><div class="test-result result-pass">✓ Customer updated successfully</div><div class="test-result result-pass">✓ Customers list is not empty</div></div></div><div class="test-file">
+                <h3>test_supplier_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 6 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Supplier created successfully</div><div class="test-result result-pass">✓ Supplier ID: 49 (Expected &gt; 0, Got: 49)</div><div class="test-result result-pass">✓ Supplier retrieved by ID</div><div class="test-result result-pass">✓ Supplier name matches</div><div class="test-result result-pass">✓ Supplier updated successfully</div><div class="test-result result-pass">✓ Suppliers list is not empty</div></div></div><div class="test-file">
+                <h3>test_item_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 17 passed</span>
+                    <span class="stat stat-failed">✗ 1 failed</span>
+                    <span class="stat stat-skipped">⊘ 1 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Next item code generated</div><div class="test-result result-pass">✓ Item code contains prefix</div><div class="test-result result-pass">✓ Item created with ID: 138 (Expected &gt; 0, Got: 138)</div><div class="test-result result-pass">✓ Item retrieved by ID</div><div class="test-result result-pass">✓ Item code matches</div><div class="test-result result-pass">✓ Item name matches</div><div class="test-result result-pass">✓ Item unit matches</div><div class="test-result result-skip">⊘ getItemByCode method not implemented in ItemModel</div><div class="test-result result-pass">✓ Item updated successfully</div><div class="test-result result-pass">✓ Item name updated</div><div class="test-result result-pass">✓ Item unit updated</div><div class="test-result result-pass">✓ Items list is not empty</div><div class="test-result result-pass">✓ Created item found in list</div><div class="test-result result-pass">✓ Test purchase created for landed cost (Expected &gt; 0, Got: 46)</div><div class="test-result result-pass">✓ Landed cost calculated</div><div class="test-result result-pass">✓ Landed cost is greater than 0 (Expected &gt; 0, Got: 50)</div><div class="test-result result-fail">✗ Should not delete item with transactions</div><div class="test-result result-pass">✓ Item deletion prevented (has transactions)</div><div class="test-result result-pass">✓ Duplicate code prevented</div></div></div><div class="test-file">
+                <h3>test_stock_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 12 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Test item created (Expected &gt; 0, Got: 140)</div><div class="test-result result-pass">✓ Initial stock is zero</div><div class="test-result result-pass">✓ Stock level after adding 100 units</div><div class="test-result result-pass">✓ Stock level after adding 50 more units</div><div class="test-result result-pass">✓ Stock level after removing 30 units (150-30=120)</div><div class="test-result result-pass">✓ Stock breakdown retrieved</div><div class="test-result result-pass">✓ Total stock in breakdown</div><div class="test-result result-pass">✓ Available stock in breakdown (no reservations)</div><div class="test-result result-pass">✓ Stock summary not empty</div><div class="test-result result-pass">✓ Item stock in summary matches</div><div class="test-result result-pass">✓ Test item found in stock summary</div><div class="test-result result-pass">✓ Movements history retrieved</div></div></div><div class="test-file">
+                <h3>test_purchase_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 28 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Purchase order created with ID: 47 (Expected &gt; 0, Got: 47)</div><div class="test-result result-pass">✓ Purchase retrieved</div><div class="test-result result-pass">✓ Doc number matches</div><div class="test-result result-pass">✓ Purchase has 2 lines</div><div class="test-result result-pass">✓ Line 1 item ID matches</div><div class="test-result result-pass">✓ Line 1 quantity matches</div><div class="test-result result-pass">✓ Line 1 unit price matches</div><div class="test-result result-pass">✓ Line 1 unit price matches</div><div class="test-result result-pass">✓ Line 1 total is 1000</div><div class="test-result result-pass">✓ Line 2 item ID matches</div><div class="test-result result-pass">✓ Line 2 quantity matches</div><div class="test-result result-pass">✓ Line 2 unit price matches</div><div class="test-result result-pass">✓ Line 2 unit price matches</div><div class="test-result result-pass">✓ Line 2 total is 1000</div><div class="test-result result-pass">✓ Purchase with costs created (Expected &gt; 0, Got: 48)</div><div class="test-result result-pass">✓ 2 costs added</div><div class="test-result result-pass">✓ Goods value is 5000 (100*50)</div><div class="test-result result-pass">✓ Other charges is 600 (500+100)</div><div class="test-result result-pass">✓ Total is 5600</div><div class="test-result result-pass">✓ Landed cost calculated correctly</div><div class="test-result result-pass">✓ Purchase updated</div><div class="test-result result-pass">✓ Status updated to CANCELLED</div><div class="test-result result-pass">✓ Lines updated (now 1 line)</div><div class="test-result result-pass">✓ Quantity updated to 15</div><div class="test-result result-pass">✓ Purchases list not empty</div><div class="test-result result-pass">✓ Both test purchases found in list</div><div class="test-result result-pass">✓ Purchase deleted</div><div class="test-result result-pass">✓ Deleted purchase not found</div></div></div><div class="test-file">
+                <h3>test_quotation_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 25 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Quote number generated</div><div class="test-result result-pass">✓ Quote number has correct prefix</div><div class="test-result result-pass">✓ Quotation created with ID: 50 (Expected &gt; 0, Got: 50)</div><div class="test-result result-pass">✓ 2 reservations created</div><div class="test-result result-pass">✓ Reservation status is HOLD</div><div class="test-result result-pass">✓ Available stock for item 1 reduced by 10 (100-10=90)</div><div class="test-result result-pass">✓ Quotation retrieved</div><div class="test-result result-pass">✓ Quote number matches</div><div class="test-result result-pass">✓ Quotation has 2 lines</div><div class="test-result result-pass">✓ Quotation updated</div><div class="test-result result-pass">✓ Still 2 reservations after update</div><div class="test-result result-pass">✓ Available stock updated (100-15=85)</div><div class="test-result result-pass">✓ Status changed to FINAL</div><div class="test-result result-pass">✓ Reservation still HOLD after FINAL</div><div class="test-result result-pass">✓ Status changed to WON</div><div class="test-result result-pass">✓ Reservation changed to FREEZE after WON</div><div class="test-result result-pass">✓ Second quotation created (Expected &gt; 0, Got: 51)</div><div class="test-result result-pass">✓ Available stock before LOST (100-15-5=80)</div><div class="test-result result-pass">✓ Status changed to LOST</div><div class="test-result result-pass">✓ Reservation changed to RELEASED after LOST</div><div class="test-result result-pass">✓ Stock released after LOST (100-15=85)</div><div class="test-result result-pass">✓ Insufficient stock error thrown</div><div class="test-result result-pass">✓ Quotations list not empty</div><div class="test-result result-pass">✓ Both test quotations found in list</div><div class="test-result result-pass">✓ FINAL quotations list not empty</div></div></div><div class="test-file">
+                <h3>test_export_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 7 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Export invoice created with ID: 32 (Expected &gt; 0, Got: 32)</div><div class="test-result result-pass">✓ Invoice retrieved</div><div class="test-result result-pass">✓ Invoice number matches</div><div class="test-result result-pass">✓ Invoice has 1 line</div><div class="test-result result-pass">✓ Invoice updated</div><div class="test-result result-pass">✓ Payment terms updated</div><div class="test-result result-pass">✓ Invoices list not empty</div></div></div><div class="test-file">
+                <h3>test_payment_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 6 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Payment recorded with ID: 16 (Expected &gt; 0, Got: 16)</div><div class="test-result result-pass">✓ Payments found for invoice</div><div class="test-result result-pass">✓ Payment amount is 500</div><div class="test-result result-pass">✓ Outstanding is 500 (1000 - 500)</div><div class="test-result result-pass">✓ Second payment recorded (Expected &gt; 0, Got: 17)</div><div class="test-result result-pass">✓ Outstanding is 0 after full payment</div></div></div><div class="test-file">
+                <h3>test_shipping_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 5 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Shipment created with ID: 4 (Expected &gt; 0, Got: 4)</div><div class="test-result result-pass">✓ Shipment retrieved</div><div class="test-result result-pass">✓ Tracking number matches</div><div class="test-result result-pass">✓ Status updated to IN_TRANSIT</div><div class="test-result result-pass">✓ Shipments list not empty</div></div></div><div class="test-file">
+                <h3>test_inventory_reservation.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 9 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Quotation created with ID: 52 (Expected &gt; 0, Got: 52)</div><div class="test-result result-pass">✓ Reservations found for item</div><div class="test-result result-pass">✓ Reserved quantity is 10</div><div class="test-result result-pass">✓ Reservation status is HOLD</div><div class="test-result result-pass">✓ Available stock is 90 (100 - 10)</div><div class="test-result result-pass">✓ Status updated to FREEZE</div><div class="test-result result-pass">✓ Available stock remains 90 (FREEZE is also reserved)</div><div class="test-result result-pass">✓ Status updated to RELEASED</div><div class="test-result result-pass">✓ Available stock restored to 100</div></div></div><div class="test-file">
+                <h3>test_dashboard_model.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 6 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Dashboard stats retrieved</div><div class="test-result result-pass">✓ Has total_items key</div><div class="test-result result-pass">✓ Has total_customers key</div><div class="test-result result-pass">✓ Has total_suppliers key</div><div class="test-result result-pass">✓ Recent activity retrieved</div><div class="test-result result-pass">✓ Low stock items retrieved</div></div></div><div class="test-file">
+                <h3>test_integration_workflows.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 12 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Purchase order created (Expected &gt; 0, Got: 49)</div><div class="test-result result-pass">✓ Stock increased to 100 after purchase</div><div class="test-result result-pass">✓ Quotation created (Expected &gt; 0, Got: 53)</div><div class="test-result result-pass">✓ Available stock reduced to 70 (100-30)</div><div class="test-result result-pass">✓ Reservation frozen after WON</div><div class="test-result result-pass">✓ Invoice created from quotation (Expected &gt; 0, Got: 35)</div><div class="test-result result-pass">✓ First payment recorded (Expected &gt; 0, Got: 18)</div><div class="test-result result-pass">✓ Outstanding is 1500 (3000 - 1500)</div><div class="test-result result-pass">✓ Final payment recorded (Expected &gt; 0, Got: 19)</div><div class="test-result result-pass">✓ Invoice fully paid</div><div class="test-result result-pass">✓ Available stock is 15 (50 - 20 - 15)</div><div class="test-result result-pass">✓ Stock released after LOST (50 - 15)</div></div></div><div class="test-file">
+                <h3>test_api_endpoints.php</h3>
+                <div class="test-stats">
+                    <span class="stat stat-passed">✓ 5 passed</span>
+                    <span class="stat stat-failed">✗ 0 failed</span>
+                    <span class="stat stat-skipped">⊘ 0 skipped</span>
+                </div>
+                <div class="test-results"><div class="test-result result-pass">✓ Session user exists</div><div class="test-result result-pass">✓ Action parameter set</div><div class="test-result result-pass">✓ Missing ID parameter detected</div><div class="test-result result-pass">✓ JSON response encoded</div><div class="test-result result-pass">✓ JSON decode successful</div></div></div></div><div class="status-badge status-failure">✗ SOME TESTS FAILED</div></div></body></html>

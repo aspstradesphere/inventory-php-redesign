@@ -75,7 +75,8 @@ class PurchaseModel
                           currency_code = :currency_code, 
                           total_invoice_value = :total_invoice_value,
                           total_goods_value = :total_goods_value,
-                          other_charges = :other_charges
+                          other_charges = :other_charges,
+                          status = :status
                           WHERE id = :id";
             $stmt = $this->db->prepare($sqlHeader);
             $stmt->execute([
@@ -87,6 +88,7 @@ class PurchaseModel
                 ':total_invoice_value' => $header['total_invoice_value'],
                 ':total_goods_value' => $header['total_goods_value'] ?? 0,
                 ':other_charges' => $header['other_charges'] ?? 0,
+                ':status' => $header['status'] ?? 'OPEN',
                 ':id' => $id
             ]);
 
@@ -177,14 +179,15 @@ class PurchaseModel
             $sqlHeader = "INSERT INTO purchase_headers (doc_no, doc_date, supplier_id, reference_no, currency_code, total_invoice_value, status) 
                           VALUES (:doc_no, :doc_date, :supplier_id, :reference_no, :currency_code, :total_invoice_value, 'OPEN')";
             $stmt = $this->db->prepare($sqlHeader);
-            $stmt->execute([
+            $params = [
                 ':doc_no' => $header['doc_no'],
                 ':doc_date' => $header['doc_date'],
                 ':supplier_id' => $header['supplier_id'],
-                ':reference_no' => $header['reference_no'],
+                ':reference_no' => $header['reference_no'] ?? null,
                 ':currency_code' => $header['currency_code'] ?? 'INR',
                 ':total_invoice_value' => $header['total_invoice_value']
-            ]);
+            ];
+            $stmt->execute($params);
             $headerId = $this->db->lastInsertId();
 
             // 2. Insert Lines & Update Stock
@@ -240,11 +243,11 @@ class PurchaseModel
                 }
             }
 
-            // Update Header with correct totals if needed (optional based on logic, but good practice)
-            // For now assuming passed totals are correct.
+            // Calculate totals
+            $this->recalculateTotals($headerId);
 
             $this->db->commit();
-            return true;
+            return $headerId;
         } catch (Exception $e) {
             $this->db->rollBack();
             throw $e;
@@ -319,5 +322,28 @@ class PurchaseModel
             total_invoice_value = ? 
             WHERE id = ?");
         $stmtUpdate->execute([$totalGoods, $totalCosts, $totalInvoice, $headerId]);
+    }
+    public function deletePurchase($id)
+    {
+        try {
+            $this->db->beginTransaction();
+
+            // 1. Revert Stock
+            $this->revertStock($id);
+
+            // 2. Delete Details
+            $this->db->prepare("DELETE FROM purchase_lines WHERE header_id = ?")->execute([$id]);
+            $this->db->prepare("DELETE FROM purchase_costs WHERE header_id = ?")->execute([$id]);
+
+            // 3. Delete Header
+            $stmt = $this->db->prepare("DELETE FROM purchase_headers WHERE id = ?");
+            $success = $stmt->execute([$id]);
+
+            $this->db->commit();
+            return $success;
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
 }

@@ -1,0 +1,48 @@
+--- purchase_headers ---
+id                   bigint              
+doc_no               varchar(50)         
+doc_date             date                
+supplier_id          int                 
+reference_no         varchar(100)        
+currency_code        varchar(10)         
+total_goods_value    decimal(18,2)       
+other_charges        decimal(18,2)       
+total_invoice_value  decimal(18,2)       
+remarks              varchar(255)        
+created_at           datetime            
+updated_at           datetime            
+status               enum('OPEN','CANCELLED')
+
+--- purchase_lines ---
+id                   bigint              
+header_id            bigint              
+line_no              int                 
+item_id              int                 
+description          varchar(255)        
+quantity             decimal(18,3)       
+unit                 varchar(20)         
+unit_price           decimal(18,4)       
+landed_cost          decimal(18,4)       
+
+--- purchase_costs ---
+id                   bigint              
+header_id            bigint              
+cost_name            varchar(100)        
+cost_type            enum('INBOUND_TRANSPORT','PACKAGING','PRINTING','QC','OTHER')
+amount               decimal(18,2)       
+allocation           enum('BY_VALUE','BY_QTY','NONE')
+created_at           datetime            
+
+--- stock_movements ---
+id                   bigint              
+item_id              int                 
+warehouse_id         int                 
+movement_date        date                
+movement_type        enum('IN','OUT','ADJ')
+quantity             decimal(18,3)       
+unit_price           decimal(18,4)       
+reference_type       varchar(30)         
+reference_id         bigint              
+notes                varchar(255)        
+created_at           datetime            
+

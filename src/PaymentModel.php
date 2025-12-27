@@ -37,11 +37,13 @@ class PaymentModel
                 ':created_by' => $data['created_by'] ?? 'admin'
             ]);
 
+            $paymentId = $this->db->lastInsertId();
+
             // Update invoice payment status
             $this->updateInvoicePaymentStatus($data['invoice_id']);
 
             $this->db->commit();
-            return true;
+            return $paymentId;
 
         } catch (Exception $e) {
             $this->db->rollBack();
@@ -207,5 +209,12 @@ class PaymentModel
             $this->db->rollBack();
             throw $e;
         }
+    }
+    public function getOutstandingAmount($invoiceId)
+    {
+        $sql = "SELECT balance_due FROM export_invoices WHERE id = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$invoiceId]);
+        return $stmt->fetchColumn();
     }
 }
